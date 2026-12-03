@@ -17,6 +17,7 @@ const books = [
   ['games-people-play', 'Games People Play', 'Eric Berne'],
   ['what-do-you-say-after-you-say-hello', 'What Do You Say After You Say Hello?', 'Eric Berne'],
   ['how-to-know-a-person', 'How to Know a Person', 'David Brooks'],
+  ['never-eat-alone', 'Never Eat Alone', 'Keith Ferrazzi'],
   ['the-good-life', 'The Good Life', 'Robert Waldinger'],
   ['nonviolent-communication', 'Nonviolent Communication', 'Marshall Rosenberg'],
   ['hold-me-tight', 'Hold Me Tight', 'Sue Johnson'],

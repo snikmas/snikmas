@@ -95,6 +95,17 @@ export const books: Book[] = [
 
   // 2. Human behavior, relationships & social dynamics
   {
+    slug: 'never-eat-alone',
+    title: 'Never Eat Alone',
+    author: 'Keith Ferrazzi, Tahl Raz',
+    status: 'read',
+    category: 'people',
+    note: {
+      en: 'Building genuine relationships through generosity, shared meals and staying in touch.',
+      zh: '通过慷慨相助、共进餐食和保持联系，建立真诚的人际关系。',
+    },
+  },
+  {
     slug: 'games-people-play',
     title: 'Games People Play',
     author: 'Eric Berne',
