@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { HomePage } from '@/components/site/home-page'
-import { getPinnedProjects } from '@/lib/github-projects'
 import { siteUrl } from '@/lib/url'
 
 export const metadata: Metadata = {
@@ -15,8 +14,6 @@ export const metadata: Metadata = {
   },
 }
 
-export default async function ChineseHomePage() {
-  const projects = await getPinnedProjects()
-
-  return <HomePage locale="zh" projects={projects} />
+export default function ChineseHomePage() {
+  return <HomePage locale="zh" />
 }

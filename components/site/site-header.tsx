@@ -32,11 +32,11 @@ export function SiteHeader({
             aria-label={isChinese ? '页面导航' : 'Page sections'}
             className="hidden items-center gap-5 text-sm text-muted-foreground sm:flex"
           >
-            <Link href={`${homeHref}#toolkit`} className="nav-link">
-              {copy.nav.toolkit}
-            </Link>
             <Link href={`${homeHref}#projects`} className="nav-link">
               {copy.nav.projects}
+            </Link>
+            <Link href={`${homeHref}#toolkit`} className="nav-link">
+              {copy.nav.toolkit}
             </Link>
             <Link href={writingHref} className="nav-link">
               {copy.nav.writing}

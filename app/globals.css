@@ -95,14 +95,12 @@
   }
 
   .nav-link,
-  .title-link,
-  .project-link {
+  .title-link {
     transition: color 160ms ease;
   }
 
   .nav-link:hover,
-  .title-link:hover,
-  .project-link:hover {
+  .title-link:hover {
     color: var(--accent);
   }
 
@@ -154,14 +152,6 @@
       0.3rem 0.25rem 0 oklch(0 0 0 / 0.16);
     image-rendering: pixelated;
     transform: translateX(-50%);
-  }
-
-  .project-row {
-    transition: background-color 160ms ease;
-  }
-
-  .project-row:hover {
-    background: oklch(0.2 0.012 85 / 0.72);
   }
 
   .article-copy {
@@ -279,12 +269,6 @@
 
   .article-copy .article-toc a {
     @apply text-foreground no-underline transition-colors hover:text-accent;
-  }
-}
-
-@media (max-width: 639px) {
-  .project-number {
-    display: none;
   }
 }
 

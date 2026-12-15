@@ -1,9 +1,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, BookOpen, BriefcaseBusiness, Code2, Mail } from 'lucide-react'
+import { projects } from '@/lib/github-projects'
 import { listPosts } from '@/lib/posts'
 import { localePrefix, siteUrl } from '@/lib/url'
-import { type Locale, owner, type Project, siteCopy, toolkit } from './data'
+import { type Locale, owner, siteCopy, toolkit } from './data'
 import { SiteHeader } from './site-header'
 
 const socialLinks = [
@@ -38,7 +39,7 @@ function Section({
   )
 }
 
-export function HomePage({ locale, projects }: { locale: Locale; projects: Project[] }) {
+export function HomePage({ locale }: { locale: Locale }) {
   const copy = siteCopy[locale]
   const prefix = localePrefix(locale)
   const writingPosts = listPosts(locale)
@@ -92,8 +93,39 @@ export function HomePage({ locale, projects }: { locale: Locale; projects: Proje
           </div>
         </section>
 
+        <Section id="projects" label={copy.projectsLabel}>
+          <div className="divide-y divide-border">
+            {projects.map((project) => (
+              <article key={project.slug} id={project.slug} className="scroll-mt-5 py-7 first:pt-0 last:pb-0">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <h3 className="text-xl font-semibold tracking-tight">{project.title[locale]}</h3>
+                  <p className="text-sm text-muted-foreground">{project.tools.join(' · ')}</p>
+                </div>
+                <p className="mt-2 max-w-2xl leading-7 text-foreground/85">{project.description[locale]}</p>
+                <div className="mt-1 flex flex-wrap gap-x-6">
+                  {[
+                    { label: { en: 'View code', zh: '查看源码' }, href: `https://github.com/${project.repo}` },
+                    ...(project.links ?? []),
+                  ].map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent hover:underline underline-offset-4"
+                      aria-label={`${project.title[locale]} · ${link.label[locale]}`}
+                    >
+                      {link.label[locale]}
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </Section>
+
         <Section id="toolkit" label={copy.toolkitLabel}>
-          <p className="mb-8 max-w-2xl leading-7 text-muted-foreground">{copy.toolkitNote}</p>
           <dl className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
             {toolkit.map((group) => (
               <div key={group.label.en}>
@@ -102,38 +134,6 @@ export function HomePage({ locale, projects }: { locale: Locale; projects: Proje
               </div>
             ))}
           </dl>
-        </Section>
-
-        <Section id="projects" label={copy.projectsLabel}>
-          <p className="mb-8 max-w-2xl leading-7 text-muted-foreground">{copy.projectsNote}</p>
-          <div className="-mx-3 divide-y divide-border border-y border-border">
-            {projects.map((project, index) => (
-              <article key={project.slug} className="project-row grid gap-3 px-3 py-6 sm:grid-cols-[2.25rem_1fr_auto] sm:gap-5">
-                <span className="project-number pt-1 text-xs text-muted-foreground" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold tracking-tight">{project.name}</h3>
-                  {project.description && (
-                    <p className="mt-1.5 max-w-2xl leading-7 text-muted-foreground">{project.description}</p>
-                  )}
-                  {project.languages.length > 0 && (
-                    <p className="mt-3 text-xs text-muted-foreground">{project.languages.join(' · ')}</p>
-                  )}
-                </div>
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="project-link inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-medium"
-                  aria-label={`${copy.openProject}: ${project.name}`}
-                >
-                  {copy.openProject}
-                  <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
-                </a>
-              </article>
-            ))}
-          </div>
         </Section>
 
         {writingPosts.length > 0 && (

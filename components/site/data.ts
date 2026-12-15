@@ -21,15 +21,12 @@ export const siteCopy = {
     },
     aboutLabel: 'About me',
     greeting: "Hi, I'm Mary",
-    bio: 'Computer science student in China. I build backend systems — APIs, background jobs, developer tools, and small AI applications.',
+    bio: 'I study computer science in China and build AI agents and Python backends. Lately I’ve been working on how agents pick up where they left off after an interruption.',
     note: 'Project notes, half-finished questions, and thoughts on programming, AI, books, and life between Russia and China.',
     socialLabel: 'Find me online',
     writingLabel: 'Latest writing',
-    projectsLabel: 'Projects',
-    projectsNote: 'Three projects currently pinned on GitHub.',
-    toolkitLabel: 'Working toolkit',
-    toolkitNote: "What I reach for when something needs to ship. If it's here, it's been in one of my projects.",
-    openProject: 'Open project',
+    projectsLabel: 'Selected projects',
+    toolkitLabel: 'Toolkit',
     allWriting: 'All writing',
     readMore: 'Read more',
     writingIndex: {
@@ -87,15 +84,12 @@ export const siteCopy = {
     },
     aboutLabel: '关于我',
     greeting: '嗨，我是 Mary',
-    bio: '在中国读计算机科学，主要做后端开发：API、后台任务、开发者工具和小型 AI 应用。',
+    bio: '我在中国读计算机科学，平时做 AI 智能体和 Python 后端开发。最近我在研究，任务中断后，智能体怎样才能从上次停下的地方继续。',
     note: '这里放项目笔记、还没想完的问题，以及关于编程、AI、读书和中俄生活的记录。',
     socialLabel: '社交主页',
     writingLabel: '最近写的',
-    projectsLabel: '项目',
-    projectsNote: '目前置顶在 GitHub 的三个项目。',
+    projectsLabel: '精选项目',
     toolkitLabel: '常用技术',
-    toolkitNote: '真正要交付项目时我会用的东西。列在这里的，都在我自己的项目里跑过。',
-    openProject: '查看项目',
     allWriting: '全部文章',
     readMore: '阅读全文',
     writingIndex: {
@@ -141,63 +135,29 @@ export const siteCopy = {
   },
 }
 
-export type Project = {
-  slug: string
-  name: string
-  url: string
-  description: string | null
-  languages: string[]
-}
-
-export const fallbackProjects: Project[] = [
-  {
-    slug: 'codex-watch',
-    name: 'codex-watch',
-    url: 'https://github.com/snikmas/codex-watch',
-    description: 'local, non-blocking estimate of Codex five-hour usage pressure',
-    languages: ['Rust'],
-  },
-  {
-    slug: 'ai-customer-support-ticket-system',
-    name: 'ai-customer-support-ticket-system',
-    url: 'https://github.com/snikmas/ai-customer-support-ticket-system',
-    description: 'FastAPI support-ticket backend: JWT, RBAC, Redis, RQ routing, SLA, tests',
-    languages: ['Python'],
-  },
-  {
-    slug: 'reckoning-3.0',
-    name: 'reckoning-3.0',
-    url: 'https://github.com/snikmas/reckoning-3.0',
-    description: 'A local-first personal agent for decisions that matter.',
-    languages: ['Python'],
-  },
-]
-
 export const toolkit = [
   {
+    label: { en: 'AI agents', zh: '智能体开发' },
+    items: ['LangGraph', 'LangSmith', 'Pydantic'],
+  },
+  {
+    label: { en: 'Semantic search', zh: '语义检索' },
+    items: ['Sentence Transformers', 'ChromaDB'],
+  },
+  {
     label: { en: 'Backend', zh: '后端' },
-    items: ['Python', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'Alembic'],
+    items: ['Python', 'FastAPI', 'SQLAlchemy', 'Alembic'],
   },
   {
-    label: { en: 'Data & jobs', zh: '数据与任务' },
-    items: ['PostgreSQL', 'SQLite', 'Redis', 'RQ', 'Pandas'],
-  },
-  {
-    label: { en: 'AI', zh: 'AI' },
-    items: [
-      'model APIs (DeepSeek, Claude, OpenAI)',
-      'agents',
-      'structured outputs',
-      'faster-whisper',
-    ],
+    label: { en: 'Databases and queues', zh: '数据库与任务队列' },
+    items: ['PostgreSQL', 'SQLite', 'Redis', 'RQ'],
   },
   {
     label: { en: 'Frontend', zh: '前端' },
-    items: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'Streamlit'],
+    items: ['TypeScript', 'React', 'Next.js', 'Streamlit'],
   },
   {
-    label: { en: 'Also', zh: '其他' },
-    items: ['pytest', 'Git', 'Linux', 'Docker', 'Telegram bots'],
+    label: { en: 'Testing and delivery', zh: '测试与部署' },
+    items: ['pytest', 'GitHub Actions', 'Docker', 'Linux'],
   },
 ]
-
