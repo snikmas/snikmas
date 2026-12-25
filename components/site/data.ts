@@ -21,11 +21,12 @@ export const siteCopy = {
     },
     aboutLabel: 'About me',
     greeting: "Hi, I'm Mary",
-    bio: 'I study computer science in China and build AI agents and Python backends. Lately I’ve been working on how agents pick up where they left off after an interruption.',
-    note: 'Project notes, half-finished questions, and thoughts on programming, AI, books, and life between Russia and China.',
+    bio: 'I study computer science in China and build AI agents and Python backends. I spend a surprising amount of time asking myself, “Do I actually need an LLM for this, or can I just write a Python function?”',
+    note: 'I write about my projects, books and life between Russia and China.',
     socialLabel: 'Find me online',
     writingLabel: 'Latest writing',
     projectsLabel: 'Selected projects',
+    otherProjects: 'Other projects',
     toolkitLabel: 'Toolkit',
     allWriting: 'All writing',
     readMore: 'Read more',
@@ -84,11 +85,12 @@ export const siteCopy = {
     },
     aboutLabel: '关于我',
     greeting: '嗨，我是 Mary',
-    bio: '我在中国读计算机科学，平时做 AI 智能体和 Python 后端开发。最近我在研究，任务中断后，智能体怎样才能从上次停下的地方继续。',
-    note: '这里放项目笔记、还没想完的问题，以及关于编程、AI、读书和中俄生活的记录。',
+    bio: '我在中国读计算机科学，平时做 AI 智能体和 Python 后端开发。最近写代码时，我经常会想，这一步真的要用大模型吗？写个 Python 函数是不是就够了？',
+    note: '我在这里写自己做的项目、读过的书，偶尔也聊聊我在俄罗斯和中国的生活。',
     socialLabel: '社交主页',
     writingLabel: '最近写的',
     projectsLabel: '精选项目',
+    otherProjects: '其他项目',
     toolkitLabel: '常用技术',
     allWriting: '全部文章',
     readMore: '阅读全文',
@@ -138,7 +140,8 @@ export const siteCopy = {
 export const toolkit = [
   {
     label: { en: 'AI agents', zh: '智能体开发' },
-    items: ['LangGraph', 'LangSmith', 'Pydantic'],
+    items: ['LangGraph', 'tool calling', 'structured outputs'],
+    zhItems: ['LangGraph', '工具调用', '结构化输出'],
   },
   {
     label: { en: 'Semantic search', zh: '语义检索' },
@@ -146,18 +149,27 @@ export const toolkit = [
   },
   {
     label: { en: 'Backend', zh: '后端' },
-    items: ['Python', 'FastAPI', 'SQLAlchemy', 'Alembic'],
+    items: ['Python', 'FastAPI', 'Pydantic'],
   },
   {
-    label: { en: 'Databases and queues', zh: '数据库与任务队列' },
-    items: ['PostgreSQL', 'SQLite', 'Redis', 'RQ'],
+    label: { en: 'Databases', zh: '数据库' },
+    items: ['PostgreSQL', 'SQLite', 'SQLAlchemy', 'Alembic'],
   },
   {
     label: { en: 'Frontend', zh: '前端' },
     items: ['TypeScript', 'React', 'Next.js', 'Streamlit'],
   },
   {
+    label: { en: 'Queues and caching', zh: '队列与缓存' },
+    items: ['Redis', 'RQ'],
+  },
+  {
+    label: { en: 'AI evaluation and tracing', zh: 'AI 评测与追踪' },
+    items: ['LangSmith', 'rubrics', 'synthetic test cases'],
+    zhItems: ['LangSmith', '评分标准', '合成测试用例'],
+  },
+  {
     label: { en: 'Testing and delivery', zh: '测试与部署' },
-    items: ['pytest', 'GitHub Actions', 'Docker', 'Linux'],
+    items: ['pytest', 'Playwright', 'GitHub Actions', 'Docker', 'Linux'],
   },
 ]

@@ -1,18 +1,13 @@
-import type { Metadata } from 'next'
+import { siteCopy } from '@/components/site/data'
 import { HomePage } from '@/components/site/home-page'
-import { siteUrl } from '@/lib/url'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
-  title: 'snikmas',
-  description: 'Mary 在这里记录后端开发、AI、读书和中俄生活，也介绍她用 Python 完成的软件项目。',
-  alternates: {
-    canonical: siteUrl('/zh'),
-    languages: {
-      en: siteUrl('/'),
-      'zh-CN': siteUrl('/zh'),
-    },
-  },
-}
+export const metadata = pageMetadata({
+  title: 'Mary (snikmas) — AI 智能体与 Python 后端开发',
+  description: siteCopy.zh.bio,
+  path: '/',
+  locale: 'zh',
+})
 
 export default function ChineseHomePage() {
   return <HomePage locale="zh" />

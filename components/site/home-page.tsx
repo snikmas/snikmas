@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, BookOpen, BriefcaseBusiness, Code2, Mail } from 'lucide-react'
-import { projects } from '@/lib/github-projects'
+import { projects, otherProjects, type Project } from '@/lib/github-projects'
 import { listPosts } from '@/lib/posts'
 import { localePrefix, siteUrl } from '@/lib/url'
 import { type Locale, owner, siteCopy, toolkit } from './data'
@@ -80,7 +80,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
             <div className="avatar-wrap -mt-6 h-56 w-40 justify-self-end sm:-mt-10 sm:h-64 sm:w-44 md:mt-0 md:h-72 md:w-52 lg:h-80 lg:w-60">
               <Image
-                src={siteUrl('/mary-avatar-pixel-v2.png')}
+                src={siteUrl('/mary-avatar-pixel-v2.webp')}
                 alt={locale === 'zh' ? 'Mary 的像素风头像' : 'Pixel-art avatar of Mary'}
                 width={1024}
                 height={1536}
@@ -94,35 +94,15 @@ export function HomePage({ locale }: { locale: Locale }) {
         </section>
 
         <Section id="projects" label={copy.projectsLabel}>
-          <div className="divide-y divide-border">
-            {projects.map((project) => (
-              <article key={project.slug} id={project.slug} className="scroll-mt-5 py-7 first:pt-0 last:pb-0">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h3 className="text-xl font-semibold tracking-tight">{project.title[locale]}</h3>
-                  <p className="text-sm text-muted-foreground">{project.tools.join(' · ')}</p>
-                </div>
-                <p className="mt-2 max-w-2xl leading-7 text-foreground/85">{project.description[locale]}</p>
-                <div className="mt-1 flex flex-wrap gap-x-6">
-                  {[
-                    { label: { en: 'View code', zh: '查看源码' }, href: `https://github.com/${project.repo}` },
-                    ...(project.links ?? []),
-                  ].map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent hover:underline underline-offset-4"
-                      aria-label={`${project.title[locale]} · ${link.label[locale]}`}
-                    >
-                      {link.label[locale]}
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
+          <ProjectList entries={projects} locale={locale} />
+          <details className="border-t border-border pt-4">
+            <summary className="cursor-pointer text-sm font-medium text-accent">
+              {copy.otherProjects}
+            </summary>
+            <div className="pt-6">
+              <ProjectList entries={otherProjects} locale={locale} />
+            </div>
+          </details>
         </Section>
 
         <Section id="toolkit" label={copy.toolkitLabel}>
@@ -130,7 +110,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {toolkit.map((group) => (
               <div key={group.label.en}>
                 <dt className="text-sm font-medium">{group.label[locale]}</dt>
-                <dd className="mt-2 leading-7 text-muted-foreground">{group.items.join(', ')}</dd>
+                <dd className="mt-2 leading-7 text-muted-foreground">{(locale === 'zh' && group.zhItems ? group.zhItems : group.items).join(', ')}</dd>
               </div>
             ))}
           </dl>
@@ -177,6 +157,68 @@ export function HomePage({ locale }: { locale: Locale }) {
           <span>© 2026 {owner.name}</span>
         </footer>
       </main>
+    </div>
+  )
+}
+
+function ProjectList({ entries, locale }: { entries: Project[]; locale: Locale }) {
+  return (
+    <div className="divide-y divide-border">
+      {entries.map((project) => {
+        const { slug, tools, description, repo, note, article } = project
+        const title = project.title[locale]
+        const links = repo
+          ? [
+              { label: { en: 'View code', zh: '查看源码' }, href: `https://github.com/${repo}` },
+              ...(project.links ?? []),
+            ]
+          : []
+        return (
+          <article key={slug} id={slug} className="scroll-mt-5 py-7 first:pt-0 last:pb-0">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 className="text-xl font-semibold tracking-tight">{title}</h3>
+              <p className="text-sm text-muted-foreground">{tools.join(' · ')}</p>
+            </div>
+            <p className="mt-2 max-w-2xl leading-7 text-foreground/85">{description[locale]}</p>
+            {note && (
+              <details className="mt-1 max-w-2xl">
+                <summary className="cursor-pointer py-3 text-sm font-medium text-accent hover:underline">
+                  {note.title[locale]}
+                </summary>
+                <p className="border-l border-accent/60 pl-4 leading-7 text-muted-foreground">
+                  {note.body[locale]}
+                </p>
+              </details>
+            )}
+            {article && (
+              <Link
+                href={`/writing/${article.slug}`}
+                hrefLang="en"
+                className="mt-1 inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline"
+              >
+                {article.label[locale]}
+              </Link>
+            )}
+            {links.length > 0 && (
+              <div className="mt-1 flex flex-wrap gap-x-6">
+                {links.map(({ href, label }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent hover:underline underline-offset-4"
+                    aria-label={`${title} · ${label[locale]}`}
+                  >
+                    {label[locale]}
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            )}
+          </article>
+        )
+      })}
     </div>
   )
 }

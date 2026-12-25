@@ -6,6 +6,10 @@ But here's a problem: imagine the agent asks, "How long would you set the expira
 
 In this post, I'll show how I keep the questions connected to the reports they came from, save the earlier questions that explain a follow-up, and mark anything that needs another look. I'll explain the pipeline terms as we go. The data preparation is implemented; I still need to build the search index and the interview-practice flow.
 
+<div className="article-note">
+  <strong>December 25, 2026 update.</strong> I’ve since added indexing and search with Sentence Transformers and ChromaDB. I can now search for a question and get the context back with it. I used synthetic vectors to test whether I could save the index, reopen it and get the expected results. But say I’m preparing for a backend interview. Would I actually want to practise the first three questions that come up?
+</div>
+
 This is what my pipeline looks like now:
 
 ```text

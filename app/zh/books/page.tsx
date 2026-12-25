@@ -1,19 +1,13 @@
-import type { Metadata } from 'next'
 import { BooksIndex } from '@/components/site/books-index'
 import { siteCopy } from '@/components/site/data'
-import { siteUrl } from '@/lib/url'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: '读书 — snikmas',
   description: siteCopy.zh.booksIndex.description,
-  alternates: {
-    canonical: siteUrl('/zh/books'),
-    languages: {
-      en: siteUrl('/books'),
-      'zh-CN': siteUrl('/zh/books'),
-    },
-  },
-}
+  path: '/books/',
+  locale: 'zh',
+})
 
 export default function ChineseBooksIndexPage() {
   return <BooksIndex locale="zh" />

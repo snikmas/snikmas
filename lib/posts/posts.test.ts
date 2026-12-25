@@ -49,7 +49,12 @@ describe('real registry', () => {
 
   it('lists only Chinese posts for zh', () => {
     const posts = listPosts('zh')
-    expect(posts.map((p) => p.slug)).toEqual(['i-thought-i-was-outside-the-race'])
+    expect(posts.map((p) => p.slug)).toEqual([
+      'what-is-university-for',
+      'what-junior-and-mid-level-engineers-mean-nowadays',
+      'i-learned-to-code-now-i-have-to-explain-it',
+      'i-thought-i-was-outside-the-race',
+    ])
   })
 
   it('does not include English-only posts in Chinese list', () => {

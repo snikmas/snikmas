@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ArticleLayout } from '@/components/site/article-layout'
 import { getPost, listPosts } from '@/lib/posts'
-import { siteUrl } from '@/lib/url'
+import { pageMetadata } from '@/lib/metadata'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -19,18 +19,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost(slug, 'zh')
   if (!post) return {}
 
-  const languages: Record<string, string> = {}
-  if (getPost(slug, 'en')) languages.en = siteUrl(`/writing/${slug}`)
-  if (getPost(slug, 'zh')) languages['zh-CN'] = siteUrl(`/zh/writing/${slug}`)
-
-  return {
+  return pageMetadata({
     title: `${post.title} — snikmas`,
     description: post.excerpt,
-    alternates: {
-      canonical: siteUrl(`/zh/writing/${slug}`),
-      languages,
-    },
-  }
+    path: `/writing/${slug}/`,
+    locale: 'zh',
+    locales: getPost(slug, 'en') ? ['en', 'zh'] : ['zh'],
+    published: post.dateTime,
+  })
 }
 
 export default async function PostPage({ params }: Props) {
@@ -44,7 +40,7 @@ export default async function PostPage({ params }: Props) {
     <ArticleLayout
       post={post}
       locale="zh"
-      alternateHref={hasEn ? `/writing/${post.slug}` : undefined}
+      alternateHref={hasEn ? `/writing/${post.slug}` : '/writing'}
     >
       <post.Component />
     </ArticleLayout>
