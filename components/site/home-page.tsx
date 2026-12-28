@@ -42,7 +42,8 @@ function Section({
 export function HomePage({ locale }: { locale: Locale }) {
   const copy = siteCopy[locale]
   const prefix = localePrefix(locale)
-  const writingPosts = listPosts(locale)
+  // Keep the Interview Agent article in the archive only.
+  const writingPosts = listPosts(locale).filter((post) => post.slug !== 'data-pipeline-design')
   const links = locale === 'zh'
     ? [...socialLinks.slice(0, 2), rednoteLink, ...socialLinks.slice(2)]
     : socialLinks

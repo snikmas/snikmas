@@ -6,7 +6,7 @@ Right now, my main focus is **AI agents, LLM-related stuff, and networking**. Pl
 
 Some of my projects:
 
-* **[Reckoning](https://github.com/snikmas/reckoning-3.0)** — an agent that follows your goals (in progress)
+* **[Lumio](https://snikmas.github.io/snikmas/#lumio)** is an app I’m building to help students in China find programmes abroad, check which scholarships apply and track what they need for each application.
 * **[project-navigator](https://github.com/snikmas/project-navigator)** — an experiment with agent skills and workflows. It puts the whole project-building process into stages: planning, breaking work into tickets, implementation, review, and iteration.
 * **[AI customer support system](https://github.com/snikmas/ai-customer-support-ticket-system)** — a more complete backend project for handling users, tickets, AI processing, and background jobs
 

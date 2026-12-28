@@ -57,29 +57,6 @@ export const projects: Project[] = [
     ],
     tools: ['FastAPI', 'PostgreSQL', 'Redis', 'RQ', 'React'],
   },
-  {
-    slug: 'interview-agent',
-    title: { en: 'Interview Agent', zh: 'Interview Agent 面试练习' },
-    description: {
-      en: '“How long would you set the expiration time?” The expiration time of what? I’m building an agent for practising tech interviews in China. Turns out a list of interview questions is pretty useless if you lose the context behind the follow-ups.',
-      zh: '“那你会把过期时间设成多久？”等一下，什么东西的过期时间？我在做一个用国内面经练习技术面试的智能体。把追问单独拎出来放进题库，连题目都可能看不懂。',
-    },
-    tools: ['Python', 'Sentence Transformers', 'ChromaDB'],
-    article: {
-      slug: 'data-pipeline-design',
-      label: { en: 'How I built the question bank', zh: '我是怎么做题库的（英文）' },
-    },
-  },
-  {
-    slug: 'reckoning',
-    title: { en: 'Reckoning', zh: 'Reckoning' },
-    description: {
-      en: 'I’m building a personal agent that remembers decisions across sessions. I can correct a draft before confirming it, then come back later to review what I decided.',
-      zh: '我正在开发一个在本地保存决策记录的个人智能体。确认之前可以修改草稿，重新打开会话后也能回顾当时的决定。',
-    },
-    repo: 'snikmas/reckoning-3.0',
-    tools: ['Python'],
-  },
 ]
 
 export const otherProjects: Project[] = [
