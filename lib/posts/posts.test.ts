@@ -33,6 +33,19 @@ function makeFixture(): PostEntry {
   }
 }
 
+function makeEnglishOnlyFixture(): PostEntry {
+  const { meta, bodies } = makeFixture()
+  return {
+    meta: {
+      ...meta,
+      slug: 'english-only-fixture',
+      title: { en: 'English Only' },
+      excerpt: { en: meta.excerpt.en },
+    },
+    bodies: { en: bodies.en },
+  }
+}
+
 describe('real registry', () => {
   it('lists English posts newest first', () => {
     const posts = listPosts('en')
@@ -52,18 +65,12 @@ describe('real registry', () => {
     expect(posts.map((p) => p.slug)).toEqual([
       'what-is-university-for',
       'what-junior-and-mid-level-engineers-mean-nowadays',
+      'data-pipeline-design',
       'i-learned-to-code-now-i-have-to-explain-it',
+      'setup-your-own-vpn',
       'i-thought-i-was-outside-the-race',
+      'ai-hype-my-thoughts',
     ])
-  })
-
-  it('does not include English-only posts in Chinese list', () => {
-    const posts = listPosts('zh')
-    expect(posts.some((p) => p.slug === 'ai-hype-my-thoughts')).toBe(false)
-  })
-
-  it('returns null for a Chinese-only missing locale', () => {
-    expect(getPost('ai-hype-my-thoughts', 'zh')).toBeNull()
   })
 
   it('returns the Chinese post', () => {
@@ -78,11 +85,6 @@ describe('real registry', () => {
   it('renders bilingual post languages', () => {
     const post = getPost('i-thought-i-was-outside-the-race', 'en')
     expect(post?.languages).toEqual(['EN', '中文'])
-  })
-
-  it('renders English-only post languages', () => {
-    const post = getPost('ai-hype-my-thoughts', 'en')
-    expect(post?.languages).toEqual(['EN'])
   })
 
   it('has unique slugs', () => {
@@ -105,6 +107,21 @@ describe('real registry', () => {
 })
 
 describe('createPostApi fixtures', () => {
+  it('does not include English-only posts in the Chinese list', () => {
+    const { listPosts } = createPostApi([makeEnglishOnlyFixture()])
+    expect(listPosts('zh')).toEqual([])
+  })
+
+  it('returns null when a post has no Chinese version', () => {
+    const { getPost } = createPostApi([makeEnglishOnlyFixture()])
+    expect(getPost('english-only-fixture', 'zh')).toBeNull()
+  })
+
+  it('renders English-only post languages', () => {
+    const { getPost } = createPostApi([makeEnglishOnlyFixture()])
+    expect(getPost('english-only-fixture', 'en')?.languages).toEqual(['EN'])
+  })
+
   it('renders bilingual languages as EN and 中文', () => {
     const { listPosts } = createPostApi([makeFixture()])
     expect(listPosts('en')[0]?.languages).toEqual(['EN', '中文'])
