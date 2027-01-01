@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { BookOpen, ChevronDown, ChevronUp } from 'lucide-react'
+import { Bookmark, BookOpen, ChevronDown, ChevronUp, CircleCheck } from 'lucide-react'
 import { type Book, type BookCategory, type BookStatus } from '@/lib/books'
 import { siteCopy, type Locale } from './data'
 import { SiteHeader } from './site-header'
@@ -10,6 +10,12 @@ type ShelfBook = Book & { cover: string | null }
 type Topic = 'all' | BookCategory
 
 const sectionOrder: BookStatus[] = ['reading', 'read', 'planned', 'shelved']
+const statusIcons = {
+  reading: BookOpen,
+  read: CircleCheck,
+  planned: Bookmark,
+  shelved: null,
+}
 const categoryOrder: BookCategory[] = ['psychology', 'people', 'life', 'writing', 'programming', 'fiction']
 const plannedPreviewLimit = 6
 
@@ -116,12 +122,16 @@ export function BooksShelf({ locale, books }: { locale: Locale; books: ShelfBook
             <p className="mt-12 leading-7 text-muted-foreground">{copy.empty}</p>
           ) : (
             sections.map(({ status, items }) => {
+              const StatusIcon = statusIcons[status]
               const canExpand = status === 'planned' && items.length > plannedPreviewLimit
               const visibleItems = canExpand && !showAllPlanned ? items.slice(0, plannedPreviewLimit) : items
 
               return (
                 <section key={status} className="mt-12 md:mt-14" aria-labelledby={`books-${status}-heading`}>
                   <h2 id={`books-${status}-heading`} className="flex items-baseline gap-3 border-b border-border pb-3 text-lg font-semibold tracking-tight">
+                    {StatusIcon && (
+                      <StatusIcon className="self-center shrink-0 text-accent" size={21} strokeWidth={1.7} aria-hidden="true" />
+                    )}
                     {copy.sections[status]}
                     <span className="text-xs font-normal tabular-nums text-muted-foreground">{items.length}</span>
                   </h2>
