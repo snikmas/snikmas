@@ -13,6 +13,17 @@ export type Book = {
 export const books: Book[] = [
   // 1. Psychology & cognition
   {
+    slug: 'dopamine-nation',
+    title: 'Dopamine Nation',
+    author: 'Anna Lembke',
+    status: 'planned',
+    category: 'psychology',
+    note: {
+      en: 'Why do we keep reaching for things we no longer enjoy? Anna Lembke explores the link between pleasure, pain and addiction.',
+      zh: '明明已经没那么喜欢了，为什么还是停不下来？安娜·伦布克聊了聊快乐、痛苦和成瘾之间的关系。',
+    },
+  },
+  {
     slug: 'behave',
     title: 'Behave',
     author: 'Robert Sapolsky',
@@ -196,7 +207,7 @@ export const books: Book[] = [
     slug: 'four-thousand-weeks',
     title: 'Four Thousand Weeks',
     author: 'Oliver Burkeman',
-    status: 'planned',
+    status: 'reading',
     category: 'life',
     note: {
       en: 'Life is radically finite — what actually deserves your time, rather than optimizing every minute.',
@@ -361,28 +372,6 @@ export const books: Book[] = [
   },
 
   // 5. Programming & software design
-  {
-    slug: 'a-philosophy-of-software-design',
-    title: 'A Philosophy of Software Design',
-    author: 'John Ousterhout',
-    status: 'reading',
-    category: 'programming',
-    note: {
-      en: 'Complexity, deep modules, design judgment — agents write lines fast; you still judge whether they created complexity.',
-      zh: '复杂度、深模块和设计判断。AI 写代码很快，至于它有没有把问题搞复杂，还是得自己判断。',
-    },
-  },
-  {
-    slug: 'computer-networks-a-systems-approach',
-    title: 'Computer Networks: A Systems Approach',
-    author: 'Larry Peterson, Bruce Davie',
-    status: 'reading',
-    category: 'programming',
-    note: {
-      en: 'Networking from first principles — how the internet actually works, end to end. Free to read online.',
-      zh: '从最基本的原理讲起，数据是怎么从互联网的一端传到另一端的？可以在线免费读。',
-    },
-  },
   {
     slug: 'the-pragmatic-programmer',
     title: 'The Pragmatic Programmer',

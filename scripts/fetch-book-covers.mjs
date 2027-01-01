@@ -6,6 +6,7 @@ import { mkdirSync } from 'node:fs'
 import path from 'node:path'
 
 const books = [
+  ['dopamine-nation', 'Dopamine Nation', 'Anna Lembke'],
   ['behave', 'Behave', 'Robert Sapolsky'],
   ['mindsight', 'Mindsight', 'Daniel J. Siegel'],
   ['mistakes-were-made', 'Mistakes Were Made (But Not by Me)', 'Carol Tavris'],
@@ -38,8 +39,6 @@ const books = [
   ['everybody-writes', 'Everybody Writes', 'Ann Handley'],
   ['show-your-work', 'Show Your Work!', 'Austin Kleon'],
   ['bird-by-bird', 'Bird by Bird', 'Anne Lamott'],
-  ['a-philosophy-of-software-design', 'A Philosophy of Software Design', 'John Ousterhout'],
-  ['computer-networks-a-systems-approach', 'Computer Networks: A Systems Approach', 'Larry Peterson'],
   ['the-pragmatic-programmer', 'The Pragmatic Programmer', 'David Thomas'],
   ['refactoring', 'Refactoring', 'Martin Fowler'],
   ['designing-data-intensive-applications', 'Designing Data-Intensive Applications', 'Martin Kleppmann'],
